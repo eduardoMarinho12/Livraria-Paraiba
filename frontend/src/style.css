@@ -170,3 +170,6 @@ body{background:#f5ede4;color:#4b270d}
 @media(max-width:650px){.catalog-head{align-items:flex-start;flex-wrap:wrap}.catalog-head__tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.catalog-head__tools .result-count{grid-column:1/-1}.catalog-select-wrap,.catalog-select{width:100%}.catalog-select-wrap:not(.catalog-select-wrap--browse) .catalog-select,.catalog-select-wrap--browse .catalog-select{min-width:0}}
 :is(.brand,.hero h1,.page-heading h1,.catalog-head h2,.panel h2,.book-info h3,.empty h3,.stat-card>b,.modal-head h2,.cover-placeholder span,.store-card__placeholder span,.store-card__body h3,.catalog-message h3,.cart-drawer__header h2,.cart-empty h3,.cart-item__details h3,.promotions-heading h1,.promo-slide__copy h2,.promo-placeholder span,.promotions-empty h2){font-family:'Roboto Slab','Playfair Display',serif;font-weight:700}
 
+
+.whatsapp-order{width:100%;justify-content:center;margin-top:15px;background:#167a48;color:#fff;text-decoration:none}.whatsapp-order:hover{background:#12663c;color:#fff}
+

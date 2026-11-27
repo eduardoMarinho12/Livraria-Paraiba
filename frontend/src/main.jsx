@@ -252,7 +252,7 @@ function App() {
   };
 
   const deleteProduct = async (item) => {
-    if (!window.confirm(`Excluir “${item.nome}”?`)) return;
+    if (!window.confirm(`Excluir “${item.nome}” e o histórico de movimentações de estoque associado? Esta ação não pode ser desfeita.`)) return;
     try {
       await request(`/products/${item.id}`, { method: 'DELETE' });
       notify('Produto excluído.');

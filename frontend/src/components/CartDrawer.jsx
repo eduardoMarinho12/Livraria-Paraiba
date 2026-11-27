@@ -1,4 +1,4 @@
-import { Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -7,6 +7,11 @@ const currency = new Intl.NumberFormat('pt-BR', {
 
 export default function CartDrawer({ items, onClose, onChangeQuantity, onRemove }) {
   const total = items.reduce((sum, item) => sum + Number(item.preco) * item.cartQuantity, 0);
+  const phone = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  const greetingHour = new Date().getHours();
+  const greeting = greetingHour < 12 ? 'Bom dia' : greetingHour < 18 ? 'Boa tarde' : 'Boa noite';
+  const orderMessage = `${greeting}, os livros que quero são:\n${items.map((item) => `• ${item.nome} — ${item.cartQuantity} x ${currency.format(Number(item.preco) || 0)} = ${currency.format((Number(item.preco) || 0) * item.cartQuantity)}`).join('\n')}\n\nTotal: ${currency.format(total)}`;
+  const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(orderMessage)}`;
 
   return (
     <div className="cart-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
@@ -59,6 +64,9 @@ export default function CartDrawer({ items, onClose, onChangeQuantity, onRemove 
             <footer className="cart-drawer__footer">
               <div><span>Subtotal</span><strong>{currency.format(total)}</strong></div>
               <p>O pedido e a entrega serão combinados com a livraria.</p>
+              <a className="button whatsapp-order" href={whatsappUrl} target="_blank" rel="noreferrer">
+                <MessageCircle size={17} /> Continuar pelo WhatsApp
+              </a>
             </footer>
           </>
         )}

@@ -1,1 +1,22 @@
-{"name":"livraria-paraiba-api","version":"1.0.0","type":"module","scripts":{"dev":"node --watch src/server.js","start":"node src/server.js","db:init":"node src/database/init.js","local":"node src/local.js"},"dependencies":{"@electric-sql/pglite":"^0.5.16","@electric-sql/pglite-socket":"^0.2.19","bcryptjs":"^2.4.3","cors":"^2.8.5","dotenv":"^16.4.7","express":"^4.21.2","helmet":"^8.0.0","jsonwebtoken":"^9.0.2","livraria-paraiba":"file:..","pg":"^8.13.1"}}
+{
+  "name": "livraria-paraiba-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "db:init": "node src/database/init.js",
+    "local": "node src/local.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "@electric-sql/pglite-socket": "^0.2.19",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  }
+}

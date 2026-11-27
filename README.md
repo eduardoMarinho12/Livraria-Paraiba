@@ -1,4 +1,4 @@
-﻿# Livraria Paraíba
+# Livraria Paraíba
 
 Sistema web para catálogo público e gestão de produtos, categorias e estoque. O frontend React/Vite conversa com uma API REST em Express; somente a API acessa o PostgreSQL. O projeto não usa Docker.
 
@@ -7,7 +7,7 @@ Sistema web para catálogo público e gestão de produtos, categorias e estoque.
 - Vitrine pública com pesquisa integrada à API, gêneros gerados pelos produtos cadastrados, cards com capa, descrição, preço e estoque, destaques promocionais dinâmicos e carrinho persistente no navegador que respeita a quantidade disponível.
 - Cadastro e login de clientes; senha armazenada com bcrypt. A sessão usa JWT com validade de 12 horas.
 - Painel exclusivo de administrador: resumo, cadastro/edição/exclusão de livros e categorias, posição do estoque, alertas de estoque baixo, movimentações de entrada e saída com histórico.
-- Autorização administrativa aplicada nas rotas do servidor. Saídas não podem deixar o estoque negativo. Categorias com produtos e produtos com histórico de movimentação não podem ser excluídos.
+- Autorização administrativa aplicada nas rotas do servidor. Saídas não podem deixar o estoque negativo. Categorias com produtos não podem ser excluídas. Ao excluir um livro, o histórico de movimentações de estoque associado também é removido após confirmação.
 - Script SQL idempotente que cria tabelas/relacionamentos e categorias iniciais, sem inserir produtos fictícios.
 
 ## Requisitos
@@ -16,9 +16,10 @@ Node.js 20+ e npm. O modo local inicia um PostgreSQL embarcado persistente para 
 
 ## Desenvolvimento local
 
-1. Instale as dependências: `npm install`, `npm install --prefix backend` e `npm install --prefix frontend`.
-2. Inicie banco, API e frontend juntos: `npm run dev`.
-3. Abra `http://localhost:5173`. API local: `http://localhost:3001/api`; verifique `http://localhost:3001/api/health`.
+1. Extraia o ZIP e dê dois cliques em `INICIAR.bat`. Se preferir, execute `iniciar.ps1` com o PowerShell. Se Node.js não estiver instalado, o script tenta instalá-lo pelo `winget`; sem `winget`, instale Node.js 20+ em https://nodejs.org/ e execute novamente.
+2. Na primeira execução, o npm baixa automaticamente as dependências do backend e do frontend. Mantenha a conexão com a internet durante a preparação.
+3. Também é possível iniciar pelo terminal com `npm run dev`; as dependências ausentes são baixadas automaticamente.
+4. Abra `http://localhost:5173`. API local: `http://localhost:3001/api`; verifique `http://localhost:3001/api/health`.
 
 O banco de desenvolvimento é criado em `backend/data/local-postgres` e persiste entre execuções. Ele usa usuário/senha locais `postgres` / `postgres`; não exponha essa instância na rede. O primeiro acesso administrativo local usa `admin@livraria.local` / `ParaibaDev123!`. Essas credenciais são apenas para desenvolvimento local. Para produção, configure valores fortes e privados no Render e use a URL PostgreSQL do Supabase.
 
@@ -96,3 +97,8 @@ O navegador recebe somente `VITE_API_URL`. Nunca configure `DATABASE_URL`, senha
 - **Acompanhamento:** manter os cartões atualizados e registrar impedimentos enquanto o trabalho acontece.
 - **Revisão:** demonstrar o que foi concluído e conferir os resultados com os critérios de cada cartão.
 - **Retrospectiva:** registrar o que funcionou, o que pode melhorar e ações para a próxima sprint.
+## Pedidos pelo WhatsApp
+
+No carrinho, **Continuar pelo WhatsApp** monta uma mensagem com saudação conforme o horário, nome dos livros, quantidade, preço unitário, subtotal e total. O navegador abre o WhatsApp com o texto preenchido para revisão e envio. Para direcionar ao número da livraria, defina `VITE_WHATSAPP_NUMBER` em `frontend/.env` com código do país e DDD, somente números (por exemplo, `5511999999999`), e reinicie o servidor. Sem número configurado, o WhatsApp permite escolher o contato. O envio automático pela API oficial poderá ser conectado depois, com as credenciais comerciais da livraria.
+
+
