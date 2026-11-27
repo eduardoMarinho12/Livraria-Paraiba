@@ -89,3 +89,10 @@ O navegador recebe somente `VITE_API_URL`. Nunca configure `DATABASE_URL`, senha
 
 `frontend/` contém aplicação Vite/React; `backend/` contém API Express, middleware de autorização e banco; `backend/src/database/schema.sql` é a estrutura PostgreSQL; `backend/src/database/init.js` inicializa tabelas, gêneros e bootstrap opcional do administrador.
 
+
+## Organização das sprints
+
+- **Planejamento:** definir um objetivo claro para a sprint e selecionar tarefas compatíveis com o tempo e a disponibilidade do time.
+- **Acompanhamento:** manter os cartões atualizados e registrar impedimentos enquanto o trabalho acontece.
+- **Revisão:** demonstrar o que foi concluído e conferir os resultados com os critérios de cada cartão.
+- **Retrospectiva:** registrar o que funcionou, o que pode melhorar e ações para a próxima sprint.
