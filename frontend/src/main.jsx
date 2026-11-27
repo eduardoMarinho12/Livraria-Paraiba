@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-  AlertCircle, ArrowLeftRight, BookOpen, CheckCircle2, ChevronDown, ChevronRight,
+  AlertCircle, ArrowLeftRight, BookOpen, CheckCircle2, ChevronRight,
   Edit2, LayoutDashboard, LogIn, LogOut, Menu, Package, Plus,
   ShoppingBag, Tags, Trash2, User, X,
 } from 'lucide-react';
@@ -304,18 +304,6 @@ function App() {
         <nav className="topnav" aria-label="Navegação principal">
           <button className={!admin || page === 'catalog' ? 'selected' : ''} type="button" onClick={() => { setCategory(''); changePage('catalog'); }}>Catálogo</button>
           <button className={page === 'promotions' ? 'selected' : ''} type="button" onClick={() => changePage('promotions')}>Promoções</button>
-          {availableCategories.length > 0 && (
-            <details className="genre-menu">
-              <summary>Gêneros <ChevronDown size={14} /></summary>
-              <div className="genre-menu__items">
-                {availableCategories.map((item) => (
-                  <button key={item.id} type="button" onClick={(event) => { event.currentTarget.closest('details').open = false; setCategory(String(item.id)); changePage('catalog'); }}>
-                    {item.nome}
-                  </button>
-                ))}
-              </div>
-            </details>
-          )}
           {admin && <button type="button" onClick={() => changePage('dashboard')}>Administração</button>}
         </nav>
         <div className="top-actions">
@@ -340,7 +328,6 @@ function App() {
         <nav className="mobile-store-nav" aria-label="Navegação principal">
           <button type="button" onClick={() => { setCategory(''); changePage('catalog'); }}>Catálogo</button>
           <button type="button" onClick={() => changePage('promotions')}>Promoções</button>
-          {availableCategories.map((item) => <button type="button" key={item.id} onClick={() => { setCategory(String(item.id)); changePage('catalog'); }}>{item.nome}</button>)}
         </nav>
       )}
 
@@ -365,6 +352,7 @@ function App() {
           <Catalog
             products={products}
             categories={availableCategories}
+            featuredProducts={catalogProducts.filter((item) => Number(item.quantidade) > 0).slice(0, 3)}
             query={query}
             category={category}
             loading={catalogLoading}

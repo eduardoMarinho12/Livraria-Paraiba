@@ -7,14 +7,8 @@
 
 /* Storefront */
 .brand{border:0;background:transparent;padding:0;text-align:left}
-.topnav>button,.genre-menu summary{height:100%;display:flex;align-items:center;border:0;border-bottom:2px solid transparent;background:transparent;color:#74776e;font-size:14px;padding:0;white-space:nowrap}
-.topnav>button:hover,.topnav>button.selected,.genre-menu[open] summary{color:var(--green);border-color:var(--green)}
-.genre-menu{position:relative;height:100%;display:flex;align-items:center}
-.genre-menu summary{list-style:none;gap:5px;cursor:pointer}
-.genre-menu summary::-webkit-details-marker{display:none}
-.genre-menu__items{position:absolute;top:calc(100% - 1px);left:-15px;z-index:20;min-width:190px;padding:7px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #1c2f2018;display:grid;gap:2px}
-.genre-menu__items button{border:0;background:transparent;text-align:left;border-radius:7px;padding:10px 12px;color:var(--ink);font-size:13px}
-.genre-menu__items button:hover,.genre-menu__items button:focus-visible{background:var(--sage);color:var(--green)}
+.topnav>button{height:100%;display:flex;align-items:center;border:0;border-bottom:2px solid transparent;background:transparent;color:#74776e;font-size:14px;padding:0;white-space:nowrap}
+.topnav>button:hover,.topnav>button.selected{color:var(--green);border-color:var(--green)}
 .cart-trigger{height:40px;display:flex;align-items:center;gap:8px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--green);font-size:12px;font-weight:600}
 .cart-trigger:hover{border-color:#b8c8b8;background:#f5f7f2}
 .cart-trigger b{min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--green);color:#fff;font-size:10px}
@@ -86,6 +80,9 @@
 @media(max-width:760px){.store-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.store-card__cover{height:205px}.store-card__body{padding:12px}.store-card__body h3{font-size:15px;min-height:40px}.store-card__purchase{align-items:flex-start;flex-direction:column}.store-card__purchase button{width:100%}.topnav{gap:17px}.hero{min-height:325px}}
 @media(max-width:650px){.topbar{gap:8px}.brand{font-size:16px;gap:7px}.brand-mark{width:32px;height:32px}.topnav{display:none}.top-actions{gap:6px}.cart-trigger{width:38px;height:38px;justify-content:center;padding:0;position:relative}.cart-trigger>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.cart-trigger b{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;font-size:9px;border:2px solid #f7f6f2}.login-button{width:36px;height:36px;padding:0;font-size:0}.login-button svg{flex:none}.hero{min-height:365px;padding:34px 24px 77px}.hero-copy{max-width:280px}.hero-copy h1{font-size:36px}.hero-copy p{max-width:240px;font-size:12px}.hero-art{right:-42px;top:112px;transform:scale(.65);transform-origin:top right}.hero-search{left:18px;bottom:17px;width:calc(100% - 36px)}.catalog-head{align-items:flex-end;gap:10px}.catalog-head h2{font-size:23px}.result-count{white-space:nowrap;font-size:10px}.filters{margin-right:-16px;padding-right:16px}.store-grid{gap:10px}.store-card__cover{height:175px}.store-card__availability{left:7px;bottom:7px;min-height:23px;padding:0 7px;font-size:8px}.store-card__body{padding:10px}.store-card__genre{font-size:8px}.store-card__body h3{font-size:14px;min-height:37px}.store-card__description{height:35px;font-size:10px}.store-card__purchase{margin-top:11px;padding-top:10px}.store-card__purchase strong{font-size:14px}.store-card__purchase button{height:33px;font-size:10px}.cart-drawer__header{padding:20px 18px 15px}.cart-items{padding:8px 17px}.cart-drawer__footer{padding:17px 18px 21px}.cart-item__image{width:60px;height:80px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Roboto Slab traz peso de cartaz com acabamento editorial; Roboto Condensed mantém a leitura confortável. */
+:root{font-family:'Roboto Condensed','Arial Narrow',sans-serif}
 
 /* Livraria Paraíba brand palette */
 .app{--ink:#4b270d;--muted:#86694f;--green:#5b2d0a;--sage:#f1dfc9;--line:#e6d2bb;--cream:#f5ede4;--orange:#ed9000;color:var(--ink);background:var(--cream)}
@@ -160,4 +157,16 @@ body{background:#f5ede4;color:#4b270d}
 .promotions-empty p{margin:0;color:#806a53;font-size:12px}
 @media(max-width:800px){.promo-slide{min-height:360px;padding:38px 45px 62px}.promo-slide__visual{min-height:245px}.promo-slide__visual>img{width:min(175px,70%);height:235px}.promo-placeholder{width:160px;height:215px}.promo-orbit--one{width:260px;height:260px}.promo-orbit--two{width:310px;height:310px}}
 @media(max-width:650px){.brand-logo{width:46px;height:46px}.brand{gap:7px;font-size:15px}.mobile-store-nav{position:sticky;top:64px;z-index:9;display:flex;gap:7px;overflow:auto;padding:9px 15px;background:#f5ede4;border-bottom:1px solid #e6d2bb;box-shadow:0 5px 10px #4b270d0b}.mobile-store-nav button{flex:0 0 auto;padding:8px 12px;border:1px solid #e4cfb4;border-radius:18px;background:#fff9f0;color:#684019;font-size:11px}.promotions-page{padding-top:26px}.promotions-heading h1{font-size:30px}.promotions-heading p{font-size:11px}.promo-carousel{border-radius:14px}.promo-slide{grid-template-columns:1fr;min-height:510px;align-content:start;padding:28px 23px 66px}.promo-slide__copy{max-width:none}.promo-genre{margin-top:14px}.promo-slide__copy h2{font-size:29px;padding-right:24px}.promo-slide__copy>p{font-size:11px;height:36px}.promo-price-row{margin-top:12px}.promo-actions{margin-top:14px}.promo-button{height:38px;padding:0 11px;font-size:10px}.promo-link{font-size:10px}.promo-slide__visual{position:absolute;right:13px;bottom:20px;min-height:210px;width:54%;opacity:.94}.promo-slide__visual>img{width:135px;height:185px}.promo-placeholder{width:125px;height:175px}.promo-placeholder svg{width:56px}.promo-orbit--one{width:205px;height:205px}.promo-orbit--two{width:250px;height:250px}.promo-arrow{top:auto;bottom:9px;width:30px;height:30px;transform:none}.promo-arrow--previous{left:13px}.promo-arrow--next{right:13px}.promo-pagination{bottom:22px}.promo-pagination button{width:18px}.promo-pagination button.is-active{width:32px}}
+
+.catalog-head__tools{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.catalog-head__tools .result-count{white-space:nowrap;padding:0 4px 0 0}
+.catalog-select-wrap{position:relative;display:block}
+.catalog-select{appearance:none;max-width:100%;height:40px;padding:0 34px 0 12px;border:1px solid #e4cfb4;border-radius:9px;background:#fffaf3;color:#684019;font-size:12px;cursor:pointer}
+.catalog-select-wrap::after{content:'⌄';position:absolute;right:12px;top:50%;transform:translateY(-58%);color:#98612d;pointer-events:none}
+.catalog-select-wrap:not(.catalog-select-wrap--browse) .catalog-select{min-width:155px}
+.catalog-select-wrap--browse .catalog-select{min-width:172px}
+@media(max-width:760px){.catalog-head__tools{gap:6px}.catalog-select-wrap:not(.catalog-select-wrap--browse) .catalog-select{min-width:135px}.catalog-select-wrap--browse .catalog-select{min-width:155px}}
+@media(max-width:900px){.main.with-sidebar .catalog-head{align-items:flex-start;flex-wrap:wrap}.main.with-sidebar .catalog-head__tools{width:100%;justify-content:flex-start}}
+@media(max-width:650px){.catalog-head{align-items:flex-start;flex-wrap:wrap}.catalog-head__tools{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}.catalog-head__tools .result-count{grid-column:1/-1}.catalog-select-wrap,.catalog-select{width:100%}.catalog-select-wrap:not(.catalog-select-wrap--browse) .catalog-select,.catalog-select-wrap--browse .catalog-select{min-width:0}}
+:is(.brand,.hero h1,.page-heading h1,.catalog-head h2,.panel h2,.book-info h3,.empty h3,.stat-card>b,.modal-head h2,.cover-placeholder span,.store-card__placeholder span,.store-card__body h3,.catalog-message h3,.cart-drawer__header h2,.cart-empty h3,.cart-item__details h3,.promotions-heading h1,.promo-slide__copy h2,.promo-placeholder span,.promotions-empty h2){font-family:'Roboto Slab','Playfair Display',serif;font-weight:700}
 
