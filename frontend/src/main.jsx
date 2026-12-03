@@ -13,9 +13,11 @@ import './style.css';
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:3001/api').replace(/\/$/, '');
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
-function readCart() {
+const GUEST_CART_KEY = 'lp-cart:guest';
+
+function readCart(storageKey) {
   try {
-    const value = JSON.parse(localStorage.getItem('lp-cart') || '[]');
+    const value = JSON.parse(localStorage.getItem(storageKey) || '[]');
     return Array.isArray(value) ? value : [];
   } catch {
     return [];
@@ -34,7 +36,8 @@ function App() {
   const [modal, setModal] = useState('');
   const [editing, setEditing] = useState(null);
   const [detail, setDetail] = useState(null);
-  const [cart, setCart] = useState(readCart);
+  const [cart, setCart] = useState(() => token ? [] : readCart(GUEST_CART_KEY));
+  const [cartStorageKey, setCartStorageKey] = useState(() => token ? null : GUEST_CART_KEY);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState('');
   const [busy, setBusy] = useState(false);
@@ -51,6 +54,7 @@ function App() {
   const [movements, setMovements] = useState([]);
   const [stock, setStock] = useState([]);
   const requestId = useRef(0);
+  const activeCartStorageKey = user?.id ? 'lp-cart:user:' + user.id : token ? null : GUEST_CART_KEY;
 
   const request = useCallback(async (path, options = {}) => {
     const response = await fetch(`${API}${path}`, {
@@ -129,7 +133,16 @@ function App() {
       setToken('');
     });
   }, [request, token, user]);
-  useEffect(() => { localStorage.setItem('lp-cart', JSON.stringify(cart)); }, [cart]);
+  useEffect(() => {
+    if (cartStorageKey === activeCartStorageKey) return;
+    setCart(activeCartStorageKey ? readCart(activeCartStorageKey) : []);
+    setCartStorageKey(activeCartStorageKey);
+    setCartOpen(false);
+  }, [activeCartStorageKey, cartStorageKey]);
+  useEffect(() => {
+    if (!activeCartStorageKey || cartStorageKey !== activeCartStorageKey) return;
+    localStorage.setItem(activeCartStorageKey, JSON.stringify(cart));
+  }, [activeCartStorageKey, cart, cartStorageKey]);
   useEffect(() => {
     const closeOnEscape = (event) => {
       if (event.key !== 'Escape') return;
@@ -149,14 +162,15 @@ function App() {
       if (!live || available < 1) return [];
       return [{ ...live, cartQuantity: Math.min(item.cartQuantity || 1, available) }];
     }));
-  }, [catalogLoaded, catalogProducts]);
+  }, [catalogLoaded, catalogProducts, cartStorageKey]);
 
   const admin = user?.tipo_usuario === 'administrador';
   const availableCategories = useMemo(() => {
     const activeIds = new Set(catalogProducts.filter((item) => Number(item.quantidade) > 0).map((item) => String(item.categoria_id)));
     return categories.filter((item) => activeIds.has(String(item.id)));
   }, [categories, catalogProducts]);
-  const cartCount = cart.reduce((sum, item) => sum + (Number(item.cartQuantity) || 0), 0);
+  const visibleCart = cartStorageKey === activeCartStorageKey ? cart : [];
+  const cartCount = visibleCart.reduce((sum, item) => sum + (Number(item.cartQuantity) || 0), 0);
 
   const reloadAfterCatalogChange = async () => {
     await Promise.all([refreshStoreData(), loadAdmin()]);
@@ -165,33 +179,34 @@ function App() {
 
   const addToCart = (item) => {
     const available = Number(item.quantidade) || 0;
-    const existing = cart.find((line) => String(line.id) === String(item.id));
+    const existing = visibleCart.find((line) => String(line.id) === String(item.id));
     if (existing?.cartQuantity >= available) {
       notify('Você já adicionou todas as unidades disponíveis.');
       return;
     }
     setCart((current) => {
-      const found = current.find((line) => String(line.id) === String(item.id));
+      const currentCart = cartStorageKey === activeCartStorageKey ? current : [];
+      const found = currentCart.find((line) => String(line.id) === String(item.id));
       return found
-        ? current.map((line) => String(line.id) === String(item.id) ? { ...line, cartQuantity: Math.min(line.cartQuantity + 1, available) } : line)
-        : [...current, { ...item, cartQuantity: 1 }];
+        ? currentCart.map((line) => String(line.id) === String(item.id) ? { ...line, cartQuantity: Math.min(line.cartQuantity + 1, available) } : line)
+        : [...currentCart, { ...item, cartQuantity: 1 }];
     });
     notify(`${item.nome} adicionado ao carrinho.`);
   };
 
   const changeCartQuantity = (id, quantity) => {
     if (quantity < 1) {
-      setCart((current) => current.filter((item) => String(item.id) !== String(id)));
+      setCart((current) => (cartStorageKey === activeCartStorageKey ? current : []).filter((item) => String(item.id) !== String(id)));
       return;
     }
     const product = catalogProducts.find((item) => String(item.id) === String(id));
     if (!product) return;
-    setCart((current) => current.map((item) => String(item.id) === String(id)
+    setCart((current) => (cartStorageKey === activeCartStorageKey ? current : []).map((item) => String(item.id) === String(id)
       ? { ...item, cartQuantity: Math.min(quantity, Number(product.quantidade)) }
       : item));
   };
 
-  const removeFromCart = (id) => setCart((current) => current.filter((item) => String(item.id) !== String(id)));
+  const removeFromCart = (id) => setCart((current) => (cartStorageKey === activeCartStorageKey ? current : []).filter((item) => String(item.id) !== String(id)));
   const changePage = (nextPage) => { setPage(nextPage); setMobile(false); };
 
   const submitAuth = async (event) => {
@@ -445,7 +460,7 @@ function App() {
       )}
 
       {toast && <div className="toast" role="status" aria-live="polite"><CheckCircle2 size={18} />{toast}</div>}
-      {cartOpen && <CartDrawer items={cart} onClose={() => setCartOpen(false)} onChangeQuantity={changeCartQuantity} onRemove={removeFromCart} />}
+      {cartOpen && <CartDrawer items={visibleCart} onClose={() => setCartOpen(false)} onChangeQuantity={changeCartQuantity} onRemove={removeFromCart} />}
       {detail && (
         <Modal title={detail.nome} close={() => setDetail(null)}>
           <div className="detail-view">
