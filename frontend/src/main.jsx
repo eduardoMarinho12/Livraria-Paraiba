@@ -430,6 +430,14 @@ function App() {
         {admin && page !== 'catalog' && <footer className="admin-foot">Livraria Paraíba <span>·</span> Gestão simples, histórias sem fim.</footer>}
       </main>
 
+      {!admin && (
+        <footer className="store-footer">
+          <a href="https://www.instagram.com/livrariaparaibaa?jplx=dG1ueDNhcjBob2Ex" target="_blank" rel="noreferrer">
+            Instagram: @livrariaparaibaa
+          </a>
+        </footer>
+      )}
+
       {toast && <div className="toast" role="status" aria-live="polite"><CheckCircle2 size={18} />{toast}</div>}
       {cartOpen && <CartDrawer items={cart} onClose={() => setCartOpen(false)} onChangeQuantity={changeCartQuantity} onRemove={removeFromCart} />}
       {detail && (
