@@ -433,9 +433,14 @@ function App() {
       {!admin && (
         <footer className="store-footer">
           <a href="https://www.instagram.com/livrariaparaibaa?jplx=dG1ueDNhcjBob2Ex" target="_blank" rel="noreferrer">
-            Instagram: @livrariaparaibaa
+            <strong>Instagram:</strong> @livrariaparaibaa
           </a>
           <p><strong>Endereço:</strong> Mercado Público de Monteiro — R. Dr. João Minervino Almeida, Box 13, Monteiro - PB, 58500-000</p>
+          <section className="store-hours" aria-label="Horários de funcionamento">
+            <strong>Horários de funcionamento</strong>
+            <p><b>Loja:</b> segunda a sexta, 8h–12h e 14h30–17h30; sábado, 7h–16h; domingo, fechado.</p>
+            <p><b>Delivery:</b> segunda a sexta e domingo, 9h–17h; sábado, 7h–16h.</p>
+          </section>
         </footer>
       )}
 

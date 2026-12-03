@@ -174,4 +174,4 @@ body{background:#f5ede4;color:#4b270d}
 .whatsapp-order{width:100%;justify-content:center;margin-top:15px;background:#167a48;color:#fff;text-decoration:none}.whatsapp-order:hover{background:#12663c;color:#fff}
 
 
-.store-footer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}.store-footer p{margin:0}.store-footer a:hover{color:var(--green);text-decoration:underline}
+.store-footer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 16px 30px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center}.store-footer p{margin:0}.store-hours{display:flex;flex-direction:column;gap:5px}.store-hours p{line-height:1.5}.store-footer a:hover{color:var(--green);text-decoration:underline}
