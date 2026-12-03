@@ -435,6 +435,7 @@ function App() {
           <a href="https://www.instagram.com/livrariaparaibaa?jplx=dG1ueDNhcjBob2Ex" target="_blank" rel="noreferrer">
             Instagram: @livrariaparaibaa
           </a>
+          <p><strong>Endereço:</strong> Mercado Público de Monteiro — R. Dr. João Minervino Almeida, Box 13, Monteiro - PB, 58500-000</p>
         </footer>
       )}
 
