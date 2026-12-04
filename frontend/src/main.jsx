@@ -166,6 +166,9 @@ function App() {
   }, [catalogLoaded, catalogProducts, cartStorageKey]);
 
   const admin = user?.tipo_usuario === 'administrador';
+  const recentProducts = useMemo(() => [...products]
+    .sort((a, b) => (Date.parse(b.data_criacao) - Date.parse(a.data_criacao)) || (Number(b.id) - Number(a.id)))
+    .slice(0, 6), [products]);
   const availableCategories = useMemo(() => {
     const activeIds = new Set(catalogProducts.filter((item) => Number(item.quantidade) > 0).map((item) => String(item.categoria_id)));
     return categories.filter((item) => activeIds.has(String(item.id)));
@@ -398,7 +401,7 @@ function App() {
             </div>
             <div className="panel">
               <div className="panel-head"><div><h2>Produtos recentes</h2><p>Últimos títulos cadastrados no catálogo</p></div><button className="text-button" type="button" onClick={() => changePage('products')}>Ver todos <ChevronRight size={16} /></button></div>
-              <ProductTable products={products.slice(0, 6)} onEdit={startProduct} onDelete={deleteProduct} />
+              <ProductTable products={recentProducts} onEdit={startProduct} onDelete={deleteProduct} />
             </div>
           </>
         )}
