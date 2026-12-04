@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, ChevronLeft, ChevronRight, ShoppingBag, Sparkles } from 'lucide-react';
+import BookCover from './BookCover.jsx';
 
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -41,7 +42,7 @@ export default function Promotions({ products, onAdd, onDetails }) {
               <div className="promo-slide__visual">
                 <div className="promo-orbit promo-orbit--one" />
                 <div className="promo-orbit promo-orbit--two" />
-                {product.imagem ? <img src={product.imagem} alt={`Capa de ${product.nome}`} /> : <div className="promo-placeholder"><BookOpen size={78} strokeWidth={1.1} aria-hidden="true" /><span>{product.categoria_nome || 'Livraria Paraíba'}</span></div>}
+                <BookCover product={product} alt={`Capa de ${product.nome}`} fallback={<div className="promo-placeholder"><BookOpen size={78} strokeWidth={1.1} aria-hidden="true" /><span>{product.categoria_nome || 'Livraria Paraíba'}</span></div>} />
               </div>
             </article>
           ))}

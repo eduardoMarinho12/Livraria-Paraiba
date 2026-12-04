@@ -8,6 +8,7 @@ import {
 import Catalog from './components/Catalog.jsx';
 import CartDrawer from './components/CartDrawer.jsx';
 import Promotions from './components/Promotions.jsx';
+import BookCover from './components/BookCover.jsx';
 import './style.css';
 
 const API = (import.meta.env.VITE_API_URL || 'http://localhost:3001/api').replace(/\/$/, '');
@@ -464,7 +465,7 @@ function App() {
       {detail && (
         <Modal title={detail.nome} close={() => setDetail(null)}>
           <div className="detail-view">
-            {detail.imagem && <img src={detail.imagem} alt={`Capa de ${detail.nome}`} />}
+            <BookCover product={detail} alt={`Capa de ${detail.nome}`} />
             <p>{detail.descricao || 'Descrição não informada pela livraria.'}</p>
             <span>{detail.categoria_nome || 'Sem gênero'}</span>
             <strong>{currency.format(Number(detail.preco) || 0)}</strong>
@@ -542,7 +543,7 @@ function Modal({ title, children, close }) {
 function ProductTable({ products: items, onEdit, onDelete }) {
   return (
     <div className="table-wrap"><table><thead><tr><th>Livro</th><th>Categoria</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead><tbody>
-      {items.map((item) => <tr key={item.id}><td><div className="table-product">{item.imagem ? <img src={item.imagem} alt="" /> : <span><BookOpen size={17} /></span>}<b>{item.nome}</b></div></td><td>{item.categoria_nome || '—'}</td><td>{currency.format(Number(item.preco) || 0)}</td><td><span className={`status ${item.quantidade === 0 ? 'out' : item.quantidade <= 5 ? 'low' : 'in'}`}>{item.quantidade}</span></td><td className="row-actions"><button className="icon-btn" type="button" onClick={() => onEdit(item)} title="Editar" aria-label={`Editar ${item.nome}`}><Edit2 size={16} /></button><button className="icon-btn danger" type="button" onClick={() => onDelete(item)} title="Excluir" aria-label={`Excluir ${item.nome}`}><Trash2 size={16} /></button></td></tr>)}
+      {items.map((item) => <tr key={item.id}><td><div className="table-product"><BookCover product={item} alt={`Capa de ${item.nome}`} fallback={<span><BookOpen size={17} /></span>} /><b>{item.nome}</b></div></td><td>{item.categoria_nome || '—'}</td><td>{currency.format(Number(item.preco) || 0)}</td><td><span className={`status ${item.quantidade === 0 ? 'out' : item.quantidade <= 5 ? 'low' : 'in'}`}>{item.quantidade}</span></td><td className="row-actions"><button className="icon-btn" type="button" onClick={() => onEdit(item)} title="Editar" aria-label={`Editar ${item.nome}`}><Edit2 size={16} /></button><button className="icon-btn danger" type="button" onClick={() => onDelete(item)} title="Excluir" aria-label={`Excluir ${item.nome}`}><Trash2 size={16} /></button></td></tr>)}
     </tbody></table>{!items.length && <p className="table-empty">Nenhum produto cadastrado. Adicione seu primeiro livro.</p>}</div>
   );
 }

@@ -1,4 +1,5 @@
 import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import BookCover from './BookCover.jsx';
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -39,7 +40,7 @@ export default function CartDrawer({ items, onClose, onChangeQuantity, onRemove 
               {items.map((item) => (
                 <li className="cart-item" key={item.id}>
                   <div className="cart-item__image">
-                    {item.imagem ? <img src={item.imagem} alt="" /> : <BookPlaceholder />}
+                    <BookCover product={item} alt={`Capa de ${item.nome}`} fallback={<BookPlaceholder />} />
                   </div>
                   <div className="cart-item__details">
                     <span>{item.categoria_nome || 'Livro'}</span>

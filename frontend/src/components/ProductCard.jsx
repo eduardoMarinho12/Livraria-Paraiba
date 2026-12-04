@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
 import { BookOpen, ShoppingBag } from 'lucide-react';
+import BookCover from './BookCover.jsx';
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -9,20 +9,15 @@ const currency = new Intl.NumberFormat('pt-BR', {
 export default function ProductCard({ product, onAdd, onDetails }) {
   const quantity = Number(product.quantidade) || 0;
   const available = quantity > 0;
-  const [imageFailed, setImageFailed] = useState(false);
-  useEffect(() => setImageFailed(false), [product.imagem]);
-
   return (
     <article className="store-card">
       <div className="store-card__cover">
-        {product.imagem && !imageFailed ? (
-          <img src={product.imagem} alt={`Capa de ${product.nome}`} loading="lazy" onError={() => setImageFailed(true)} />
-        ) : (
+        <BookCover product={product} alt={`Capa de ${product.nome}`} fallback={(
           <div className="store-card__placeholder" aria-label="Imagem não cadastrada">
             <BookOpen size={38} strokeWidth={1.35} aria-hidden="true" />
             <span>{product.categoria_nome || 'Livraria Paraíba'}</span>
           </div>
-        )}
+        )} />
         <span className={`store-card__availability ${available ? 'is-available' : 'is-unavailable'}`}>
           <span aria-hidden="true" />
           {available ? `${quantity} ${quantity === 1 ? 'unidade' : 'unidades'} disponível${quantity === 1 ? '' : 'is'}` : 'Indisponível'}

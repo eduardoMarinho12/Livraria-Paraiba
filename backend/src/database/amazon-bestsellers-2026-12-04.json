@@ -1,0 +1,302 @@
+[
+  {
+    "title": "O massacre da família Hope",
+    "rank": 1,
+    "sku": "8551009834",
+    "price": 49.78,
+    "amazonUrl": "https://www.amazon.com.br/dp/8551009834",
+    "category": "Suspense",
+    "description": "Uma jovem sobrevivente de um massacre familiar relembra os acontecimentos de décadas atrás, enquanto uma cuidadora tenta descobrir o que realmente ocorreu. Autor: Riley Sager.",
+    "image": "/covers/amazon-8551009834.jpg"
+  },
+  {
+    "title": "A cabeça do santo",
+    "rank": 2,
+    "sku": "8535923691",
+    "price": 46.09,
+    "amazonUrl": "https://www.amazon.com.br/dp/8535923691",
+    "category": "Romance",
+    "description": "Samuel chega a uma pequena cidade do Ceará e encontra abrigo na cabeça de uma estátua inacabada de santo. Lá, descobre que consegue ouvir as preces de quem visita o monumento. Autor: Socorro Acioli.",
+    "image": "/covers/amazon-8535923691.jpg"
+  },
+  {
+    "title": "Bluey Pequena Biblioteca da Bluey - Box com 4 livrinhos",
+    "rank": 3,
+    "sku": "6561263022",
+    "price": 16.54,
+    "amazonUrl": "https://www.amazon.com.br/dp/6561263022",
+    "category": "Infantil",
+    "description": "Box com quatro livrinhos ilustrados para acompanhar Bluey, Bingo e sua família em brincadeiras e aventuras do cotidiano. Autor: On Line Editora.",
+    "image": "/covers/amazon-6561263022.jpg"
+  },
+  {
+    "title": "Confissões de Santo Agostinho - Edição de Luxo Almofadada",
+    "rank": 4,
+    "sku": "6584956393",
+    "price": 24.45,
+    "amazonUrl": "https://www.amazon.com.br/dp/6584956393",
+    "category": "Religião e Espiritualidade",
+    "description": "Relato autobiográfico em que Agostinho revisita sua juventude, sua busca espiritual e sua conversão, refletindo sobre fé, memória e vida interior. Autor: Santo Agostinho.",
+    "image": "/covers/amazon-6584956393.jpg"
+  },
+  {
+    "title": "Nunca minta",
+    "rank": 6,
+    "sku": "8501923281",
+    "price": 35.15,
+    "amazonUrl": "https://www.amazon.com.br/dp/8501923281",
+    "category": "Suspense",
+    "description": "Durante uma nevasca, um casal visita uma mansão isolada e encontra pistas sobre o desaparecimento da antiga proprietária, uma psiquiatra. Autor: Freida McFadden.",
+    "image": "/covers/amazon-8501923281.jpg"
+  },
+  {
+    "title": "Quando",
+    "rank": 7,
+    "sku": "8501926949",
+    "price": 43,
+    "amazonUrl": "https://www.amazon.com.br/dp/8501926949",
+    "category": "Romance",
+    "description": "Uma narrativa sobre maternidade, escolhas e as consequências de um gesto violento que atravessam a vida de uma família ao longo dos anos. Autor: Carla Madeira.",
+    "image": "/covers/amazon-8501926949.jpg"
+  },
+  {
+    "title": "Biblioteca Estoica: Grandes Mestres Volume I - Box com 4 Livros",
+    "rank": 8,
+    "sku": "6580921609",
+    "price": 32.63,
+    "amazonUrl": "https://www.amazon.com.br/dp/6580921609",
+    "category": "Filosofia",
+    "description": "Box com quatro livros de grandes pensadores estoicos e reflexões sobre virtude, autocontrole e como lidar com as adversidades. Autor: vários autores.",
+    "image": "/covers/amazon-6580921609.jpg"
+  },
+  {
+    "title": "De quanta terra precisa um homem? e outras histórias",
+    "rank": 10,
+    "sku": "6555522372",
+    "price": 14.61,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555522372",
+    "category": "Ficção",
+    "description": "Coletânea de histórias de Liev Tolstói, incluindo o conto de um camponês cuja ambição por mais terras o conduz a uma escolha decisiva. Autor: Liev Tolstói.",
+    "image": "/covers/amazon-6555522372.jpg"
+  },
+  {
+    "title": "A Arte da Guerra - Sun Tzu",
+    "rank": 11,
+    "sku": "6584956237",
+    "price": 13.94,
+    "amazonUrl": "https://www.amazon.com.br/dp/6584956237",
+    "category": "Filosofia",
+    "description": "Tratado clássico sobre estratégia, planejamento e liderança, com ensinamentos que atravessaram séculos. Autor: Sun Tzu.",
+    "image": "/covers/amazon-6584956237.jpg"
+  },
+  {
+    "title": "A Morte de Ivan Ilitch (2 ed.)",
+    "rank": 13,
+    "sku": "655552894X",
+    "price": 13.9,
+    "amazonUrl": "https://www.amazon.com.br/dp/655552894X",
+    "category": "Ficção",
+    "description": "Ao adoecer, o funcionário Ivan Ilitch passa a rever sua trajetória e a confrontar a própria mortalidade e as convenções de sua vida. Autor: Liev Tolstói.",
+    "image": "/covers/amazon-655552894X.jpg"
+  },
+  {
+    "title": "Verity",
+    "rank": 14,
+    "sku": "8501117846",
+    "price": 38.61,
+    "amazonUrl": "https://www.amazon.com.br/dp/8501117846",
+    "category": "Suspense",
+    "description": "Uma escritora contratada para terminar a série de uma autora famosa encontra um manuscrito que revela segredos perturbadores. Autor: Colleen Hoover.",
+    "image": "/covers/amazon-8501117846.jpg"
+  },
+  {
+    "title": "Murdoku: 80 mistérios para resolver usando a lógica",
+    "rank": 15,
+    "sku": "8543111536",
+    "price": 42.65,
+    "amazonUrl": "https://www.amazon.com.br/dp/8543111536",
+    "category": "Passatempos",
+    "description": "Desafios de lógica em formato de mistério: use pistas e raciocínio para preencher os quadros e solucionar cada caso. Autor: Manuel Garand.",
+    "image": "/covers/amazon-8543111536.jpg"
+  },
+  {
+    "title": "Confiando em nós dois",
+    "rank": 16,
+    "sku": "8551018515",
+    "price": 50.01,
+    "amazonUrl": "https://www.amazon.com.br/dp/8551018515",
+    "category": "Romance",
+    "description": "Julia muda de cidade e encontra em Damion, seu vizinho, uma ajuda inesperada — e segredos ligados à herança que recebeu. Autor: Lynn Painter.",
+    "image": "/covers/amazon-8551018515.jpg"
+  },
+  {
+    "title": "A Biblioteca da Meia-Noite: 1",
+    "rank": 17,
+    "sku": "6558380544",
+    "price": 38.07,
+    "amazonUrl": "https://www.amazon.com.br/dp/6558380544",
+    "category": "Ficção",
+    "description": "Nora chega a uma biblioteca entre a vida e a morte, onde cada livro mostra uma versão diferente da vida que poderia ter vivido. Autor: Matt Haig.",
+    "image": "/covers/amazon-6558380544.jpg"
+  },
+  {
+    "title": "Tudo é rio",
+    "rank": 18,
+    "sku": "6555871784",
+    "price": 41.83,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555871784",
+    "category": "Romance",
+    "description": "Dalva, Venâncio e Lucy formam um triângulo atravessado por desejo, violência, perda e a possibilidade do perdão. Autor: Carla Madeira.",
+    "image": "/covers/amazon-6555871784.jpg"
+  },
+  {
+    "title": "A paciente silenciosa",
+    "rank": 19,
+    "sku": "8501116432",
+    "price": 38.44,
+    "amazonUrl": "https://www.amazon.com.br/dp/8501116432",
+    "category": "Suspense",
+    "description": "A pintora Alicia Berenson é encontrada ao lado do marido morto e, desde então, não pronuncia uma palavra. O psicoterapeuta Theo Faber tenta descobrir o motivo. Autor: Alex Michaelides.",
+    "image": "/covers/amazon-8501116432.jpg"
+  },
+  {
+    "title": "A psicologia financeira: lições atemporais sobre fortuna, ganância e felicidade",
+    "rank": 20,
+    "sku": "6555111100",
+    "price": 33.6,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555111100",
+    "category": "Desenvolvimento Pessoal",
+    "description": "Ensaios sobre como emoções, hábitos e decisões influenciam a relação das pessoas com dinheiro, riqueza e risco. Autor: Morgan Housel.",
+    "image": "/covers/amazon-6555111100.jpg"
+  },
+  {
+    "title": "365 Hábitos Simples e Poderosos",
+    "rank": 21,
+    "sku": "6560950700",
+    "price": 14.1,
+    "amazonUrl": "https://www.amazon.com.br/dp/6560950700",
+    "category": "Desenvolvimento Pessoal",
+    "description": "Uma proposta de pequenas práticas e reflexões diárias para cultivar hábitos positivos ao longo do ano. Autor: Paulo Houch.",
+    "image": "/covers/amazon-6560950700.jpg"
+  },
+  {
+    "title": "Oração para Desaparecer",
+    "rank": 22,
+    "sku": "6559215709",
+    "price": 47.73,
+    "amazonUrl": "https://www.amazon.com.br/dp/6559215709",
+    "category": "Ficção",
+    "description": "Uma mulher é desenterrada em Portugal sem memória de seu passado e precisa reconstruir sua história em uma nova comunidade. Autor: Socorro Acioli.",
+    "image": "/covers/amazon-6559215709.jpg"
+  },
+  {
+    "title": "Bons tempos: Yesteryear",
+    "rank": 24,
+    "sku": "6555327073",
+    "price": 44.5,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555327073",
+    "category": "Ficção",
+    "description": "Uma sátira sobre uma influenciadora que vende uma imagem idealizada de vida tradicional e se vê diante de uma realidade muito diferente. Autor: Caro Claire Burke.",
+    "image": "/covers/amazon-6555327073.jpg"
+  },
+  {
+    "title": "Jantar secreto",
+    "rank": 25,
+    "sku": "8535928359",
+    "price": 41.9,
+    "amazonUrl": "https://www.amazon.com.br/dp/8535928359",
+    "category": "Suspense",
+    "description": "Quatro amigos brasileiros, endividados no Rio de Janeiro, organizam jantares clandestinos que saem do controle. Autor: Raphael Montes.",
+    "image": "/covers/amazon-8535928359.jpg"
+  },
+  {
+    "title": "Abigail",
+    "rank": 26,
+    "sku": "853805287X",
+    "price": 19,
+    "amazonUrl": "https://www.amazon.com.br/dp/853805287X",
+    "category": "Infantil",
+    "description": "Abigail adora contar tudo ao seu redor, mas os animais que tenta contar não param quietos. Um livro ilustrado sobre números e observação. Autora: Catherine Rayner.",
+    "image": "/covers/amazon-853805287X.jpg"
+  },
+  {
+    "title": "DEVOCIONAL MULHERES 2027",
+    "rank": 27,
+    "sku": "6555849932",
+    "price": 55.9,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555849932",
+    "category": "Religião e Espiritualidade",
+    "description": "Leituras e reflexões devocionais diárias voltadas ao público feminino para acompanhar o ano de 2027. Autora: Viviane Martinello.",
+    "image": "/covers/amazon-6555849932.jpg"
+  },
+  {
+    "title": "Cartas de um diabo a seu aprendiz",
+    "rank": 28,
+    "sku": "857860184X",
+    "price": 39.49,
+    "amazonUrl": "https://www.amazon.com.br/dp/857860184X",
+    "category": "Religião e Espiritualidade",
+    "description": "Por meio de cartas fictícias entre um demônio experiente e seu aprendiz, C. S. Lewis reflete com humor sobre tentação e escolhas humanas. Autor: C. S. Lewis.",
+    "image": "/covers/amazon-857860184X.jpg"
+  },
+  {
+    "title": "Melhor do que nos filmes",
+    "rank": 29,
+    "sku": "6555607289",
+    "price": 49.78,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555607289",
+    "category": "Romance",
+    "description": "Liz planeja conquistar seu antigo crush com a ajuda de Wes, o vizinho que conhece desde a infância; os planos logo ficam mais complicados. Autora: Lynn Painter.",
+    "image": "/covers/amazon-6555607289.jpg"
+  },
+  {
+    "title": "Amanhecer na colheita",
+    "rank": 31,
+    "sku": "6555325208",
+    "price": 67.92,
+    "amazonUrl": "https://www.amazon.com.br/dp/6555325208",
+    "category": "Fantasia",
+    "description": "Prequel de Jogos Vorazes que acompanha Haymitch Abernathy durante os Jogos Vorazes do Segundo Massacre Quaternário. Autora: Suzanne Collins.",
+    "image": "/covers/amazon-6555325208.jpg"
+  },
+  {
+    "title": "Eu duvido você terminar este livro",
+    "rank": 32,
+    "sku": "8542243161",
+    "price": 39.8,
+    "amazonUrl": "https://www.amazon.com.br/dp/8542243161",
+    "category": "Passatempos",
+    "description": "Livro interativo com tarefas criativas e desafios que convidam o leitor a escrever, desenhar e experimentar diferentes ideias. Autora: Giuliana Mafra.",
+    "image": "/covers/amazon-8542243161.jpg"
+  },
+  {
+    "title": "A estranha na cama",
+    "rank": 33,
+    "sku": "8535947906",
+    "price": 45.5,
+    "amazonUrl": "https://www.amazon.com.br/dp/8535947906",
+    "category": "Suspense",
+    "description": "Um casal decide convidar uma terceira pessoa para a relação; o encontro toma um rumo sombrio e desencadeia um crime. Autor: Raphael Montes.",
+    "image": "/covers/amazon-8535947906.jpg"
+  },
+  {
+    "title": "Mãe, me conta a sua história? (Tesouros de família): Um livro para dar e receber de volta",
+    "rank": 34,
+    "sku": "8543106702",
+    "price": 59.9,
+    "amazonUrl": "https://www.amazon.com.br/dp/8543106702",
+    "category": "Família",
+    "description": "Diário guiado para registrar lembranças, histórias e momentos importantes da vida da mãe e criar uma recordação compartilhada. Autora: Elma van Vliet.",
+    "image": "/covers/amazon-8543106702.jpg"
+  },
+  {
+    "title": "Canção para ninar menino grande",
+    "rank": 35,
+    "sku": "6556020885",
+    "price": 29.4,
+    "amazonUrl": "https://www.amazon.com.br/dp/6556020885",
+    "category": "Romance",
+    "description": "A trajetória de Fio Jasmim é contada pelas mulheres que cruzam sua vida, em uma narrativa sobre afetos, desigualdade e masculinidade. Autora: Conceição Evaristo.",
+    "image": "/covers/amazon-6556020885.jpg"
+  }
+]
