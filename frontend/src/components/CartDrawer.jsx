@@ -7,7 +7,7 @@ const currency = new Intl.NumberFormat('pt-BR', {
 
 export default function CartDrawer({ items, onClose, onChangeQuantity, onRemove }) {
   const total = items.reduce((sum, item) => sum + Number(item.preco) * item.cartQuantity, 0);
-  const phone = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/\D/g, '');
+  const phone = (import.meta.env.VITE_WHATSAPP_NUMBER || '5583986199227').replace(/\D/g, '');
   const greetingHour = new Date().getHours();
   const greeting = greetingHour < 12 ? 'Bom dia' : greetingHour < 18 ? 'Boa tarde' : 'Boa noite';
   const orderMessage = `${greeting}, os livros que quero são:\n${items.map((item) => `• ${item.nome} — ${item.cartQuantity} x ${currency.format(Number(item.preco) || 0)} = ${currency.format((Number(item.preco) || 0) * item.cartQuantity)}`).join('\n')}\n\nTotal: ${currency.format(total)}`;
